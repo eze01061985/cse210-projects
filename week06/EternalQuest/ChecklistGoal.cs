@@ -4,17 +4,29 @@ class ChecklistGoal : Goal
     private int _target;
     private int _bonus;
 
-    public ChecklistGoal(string name, string description, int points, int target, int bonus)
+    public ChecklistGoal(string name, string description, int points, int target, int bonus, int amountCompleted = 0)
         : base(name, description, points)
     {
-        _amountCompleted = 0;
+        _amountCompleted = amountCompleted;
         _target = target;
         _bonus = bonus;
     }
 
-    public override int RecordEvent()
+    public override long RecordEvent()
     {
-        return 0;
+        if (IsComplete())
+        {
+            return 0;
+        }
+
+        _amountCompleted++;
+        long earned = GetPoints();
+        if (IsComplete())
+        {
+            earned += _bonus;
+        }
+
+        return earned;
     }
 
     public override bool IsComplete()
@@ -29,6 +41,6 @@ class ChecklistGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"ChecklistGoal|{GetSaveDetails()}|{_target}|{_bonus}|{_amountCompleted}";
     }
 }

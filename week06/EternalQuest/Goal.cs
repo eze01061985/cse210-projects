@@ -21,7 +21,12 @@ abstract class Goal
         return _points;
     }
 
-    public abstract int RecordEvent();
+    protected string GetSaveDetails()
+    {
+        return $"{_shortName}|{_description}|{_points}";
+    }
+
+    public abstract long RecordEvent();
     public abstract bool IsComplete();
     public abstract string GetStringRepresentation();
 

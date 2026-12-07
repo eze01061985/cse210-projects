@@ -2,15 +2,21 @@ class SimpleGoal : Goal
 {
     private bool _isComplete;
 
-    public SimpleGoal(string name, string description, int points)
+    public SimpleGoal(string name, string description, int points, bool isComplete = false)
         : base(name, description, points)
     {
-        _isComplete = false;
+        _isComplete = isComplete;
     }
 
-    public override int RecordEvent()
+    public override long RecordEvent()
     {
-        return 0;
+        if (_isComplete)
+        {
+            return 0;
+        }
+
+        _isComplete = true;
+        return GetPoints();
     }
 
     public override bool IsComplete()
@@ -20,6 +26,6 @@ class SimpleGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"SimpleGoal|{GetSaveDetails()}|{_isComplete}";
     }
 }
